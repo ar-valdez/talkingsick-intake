@@ -1,0 +1,438 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TalkingSick · Voice study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f2;color:#173c39;font:18px/1.45 "DM Sans",system-ui,sans-serif}header,main{max-width:620px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center}small{font-size:14px;color:#476861}main{background:white;border-radius:22px;border:1px solid #cfdfda;margin-top:6vh;padding:clamp(22px,6vw,48px);touch-action:pan-y}progress{width:100%;height:6px;accent-color:#107564}h1{font-size:clamp(30px,6vw,44px);line-height:1.12;letter-spacing:-.04em}input,button{font:inherit;border:1px solid #8ca99f;border-radius:12px;padding:13px;color:inherit;background:white}input:not([type=radio]){width:100%;margin-bottom:12px}label.choice{display:block;padding:14px;border:1px solid #adc5bf;border-radius:12px;margin:10px 0;cursor:pointer}label:has(:checked){background:#dff2eb}input[type=radio]{accent-color:#107564;margin-right:12px}nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}button{cursor:pointer}button[type=submit]{background:#126453;color:white;border:0}button:disabled{opacity:.5}p:empty{display:none}iframe{width:100%;height:720px;border:0}#err{color:#91391e}@media(max-width:650px){main{margin:12px;border-radius:16px}header{padding:18px}}
+.birth{display:grid;grid-template-columns:minmax(0,7em) minmax(0,9em);gap:16px}audio{width:100%}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}#sessionLabel{overflow-wrap:anywhere}#meter{width:55%;height:8px;background:#ddd}#meter #bar{height:100%;background:#126453}#recordToggleBtn{background:#126453;color:white}.consent-copy{max-height:min(29vh,12rem);overflow-y:auto;padding:0 1em;border:1px solid #8ca99f;border-radius:12px;overscroll-behavior:contain}.consent-copy:focus-visible{outline:3px solid #126453}dialog{color:inherit;width:min(95vw,48rem);max-height:95dvh;border:0;border-radius:18px;padding:clamp(14px,3vw,28px)}dialog::backdrop{background:#173c39aa}dialog h2{margin:0}.reading{height:min(52vh,34rem);overflow:auto;overscroll-behavior:contain;margin:12px 0;padding:0 1em;border:1px solid #adc5bf;border-radius:8px}.reading p{overflow-wrap:anywhere}.reading:focus-visible{outline:3px solid #126453}dialog nav{margin-top:12px}</style><header><b>TalkingSick</b><small>Practice session</small></header><main><small id="step"></small><progress id="bar"></progress><h1 tabindex="-1" id="title"></h1><form id="form"><section id="fields"></section><p id="err" role="alert"></p><nav><button type="button" id="back">Back</button><button type="submit" id="next">Continue</button></nav></form></main>
+<dialog aria-labelledby="consentHeading" id="review"><h2 id="consentHeading">Study consent form</h2><small>October 17, 2026</small><div class="reading" role="region" aria-label="Full consent form" tabindex="0"><h3>Consent for research</h3><p>The Pennsylvania State University</p><p>Title of Project: Human Voice Profiling with TalkingSick: A predictive tool for human voice profiling for complex respiratory disorders.</p><p>Principal Investigator: Mark D. Shriver</p><p>Address: Shriver Anthropological Genomics Laboratory, 230B Welch Building, University Park, PA 16802.</p><p>Telephone Numbers: Weekdays: 8:00 a.m. to 5:00 p.m. (814)-777-1078 or mds17@psu.edu</p><p>We are asking you to be in a research study.</p><p>Whether or not you take part is up to you. You can choose not to take part. You can agree to take part and later change your mind. Your decision will not be held against you, and there will be no penalty or loss of benefits to which you are entitled.</p><p>This form provides information about the research. Feel free to ask questions about anything that&#x27;s unclear to you, and take your time to decide.</p><h3>DETAILED INFORMATION</h3><p>The following is more detailed information about this study in addition to the information listed above.</p><h3>1. Why is this research study being done?</h3><p>This research aims to understand how features of the human voice relate to respiratory health and respiratory illness. We will study acoustic patterns to see whether voice can help identify early signs of respiratory problems.</p><p>About 100 people will participate in this research study.</p><h3>2. What will happen in this research study?</h3><p>You will need to follow the visit schedule and complete each task as explained by the study team. You should also inform the team about anything that might affect your participation, such as changes in your health or discomfort during any procedure.</p><h3>What are my responsibilities if I take part in this research?</h3><p>You will complete two study visits: One during your illness symptoms and one after you recover.</p><p>You will self-report your respiratory illness status to the study team. Any respiratory illness testing you may have had as part of your own medical care is not a research procedure, and the research team does not access medical records or clinical test results from any healthcare provider.</p><p>Your eligibility for this study is confirmed before your first visit through a separate screening process. During your first visit (while you are sick), you will fill out a short questionnaire (Eligibility Screening Questionnaire), have a 3D facial image taken, and record a brief voice sample. You will not give a saliva sample at this visit.</p><p>Genetic testing will be performed on your saliva sample to identify and examine genetic markers related to ancestry and physical traits, such as craniofacial structure. Cells in your body contain a type of molecule called deoxyribonucleic acid, or DNA. DNA is genetic material that carries the instructions for your body&#x27;s development and function. Genes are made of DNA, and DNA varies widely from one person to another. Each person body has tens of thousands of genes. Together, these genes make up the blueprint that determines how a person body will develop, grow and function. The information stored in genes DNA is transferred to a similar molecule called ribonucleic acid or RNA. In short, DNA makes RNA, an RNA makes proteins. Proteins are the building blocks of your cells. This genetic testing consists of SNP (Single nucleotide polymorphism) genotyping using a targeted panel of ancestry and trait information markers; it does not involve whole genome sequencing or whole exome sequencing. Genetic information is unique to you, even without your name or other identifiers, and for this reason may be used to identify you and possibly your family members. We have procedures, such as labeling your samples with a password-protected code known only to select research staff, to prevent people working with your DNA from discovering if it belongs to you. However, there is a risk this can happen as new ways of tracing genetic information are being developed that may make re-identification of genetic information possible.</p><p>During your second visit, after you have recovered, you will provide one more voice recording, a 3D facial image, and a one-time saliva sample for DNA analysis. Please do not eat, drink, smoke, or chew gum for 30 minutes before this visit. We collect saliva only after you recover to lower the chance of passing an infection to study staff. If you do not complete the second visit, we will not collect a saliva sample from you. Voice recordings will include speaking tasks, such as reading a short passage and producing basic sounds. The 3D image will be captured with a noninvasive camera system.</p><p>Both visits will lasts approximately 30 to 45 minutes each. There are no medications, treatments, or experimental medical procedures involved in this study. No hospital or clinic visits are required. You may skip any survey questions you do not want to answer.</p><p>All research activities will be conducted at the Shriver Anthropological Genomics Laboratory at Penn State University Park.</p><p>After the study is completed, you will be asked whether you would like to allow your voice recordings, 3D facial images, and saliva sample to be stored for future research; this is optional and described in the Optional sections below. You will also be asked separately whether the study team may contact you in the future about related research opportunities.</p><h3>3. What are the risks and possible discomforts from being in this research study?</h3><p>The main risks include mild discomfort during voice recording, saliva collection, or facial imaging and potential unease when answering personal questions. There is a risk of loss of confidentiality if your information or your identity are obtained by someone other than the investigators, but precautions will be taken to prevent this from happening. The confidentiality of your electronic data, whether created by you or the researchers, will be maintained as required by applicable law and within the limits of the technology employed. However, complete confidentiality cannot be guaranteed.</p><p>This study involves genetic research, which means we may find out that you are a carrier of a specific gene. We will not give you the results of the genetic studies being done for this research, and we will not put the results in your medical record. We will not release information about you unless you authorize us to do so or unless we are required to do so by law; however, if you tell your family doctor or other health professional that you participated in this study, they could put such information into your medical record. There is a federal law, the Genetic Information Nondiscrimination Act (GINA), that generally makes it illegal for health insurance companies, group health plans, and most employers to discriminate against you based on your genetic information; however, it does not protect you against discrimination by companies that sell life, disability, or long-term care insurance. Although your genetic results will not be returned to you, if you do obtain the research results, there may be a risk in knowing the results. For example, new health information about inherited traits that might affect you or your blood relatives could be found during a research study. Such information may affect how you or your family makes health decisions. In some cases, this information could be used to make it harder for you to get or keep a job or affect your insurance. For example, life insurance companies may charge a higher rate based on this information. There are laws against the misuse of genetic information, but they may not give full protection. The chance that your information could be misused is very small. We have many protections in place to lower this risk. Your medical record will not be hold any record of your participation in this genetic research. Your informed consent for the genetic research will be kept in a special, secure file, which is not part of your medical record.</p><h3>4. What are the possible benefits from being in this research study?</h3><h3>4a. What are the possible benefits to me?</h3><p>You will not benefit personally from this research study. However, the information you provide could assist future research by enhancing how voice features and genetic markers are used to study respiratory and related health conditions.</p><h3>4b. What are the possible benefits to others?</h3><p>Medical science may improve future understanding of how voice patterns and genetic variation relate to respiratory health. The knowledge gained from this study could help enhance screening tools and support earlier detection of respiratory illness.</p><h3>5. What other options are available instead of being in this research study?</h3><p>You can choose not to participate in this research study. There are no mandatory activities outside of the study, and you will not lose any services or benefits if you decide not to participate.</p><h3>6. How long will I take part in this research study?</h3><p>If you agree to participate, you will complete two visits, each lasting approximately 30 to 45 minutes.</p><h3>7. How will you protect my privacy and confidentiality if I decide to take part in this research study?</h3><p>We will keep your privacy safe by storing all research data in secure Penn State systems. Although direct identifiers such as names will not be shared, voice recordings and 3D facial images may still contain identifiable characteristics. Only authorized study staff will access your information. Your name will not be included on any research files. We will comply with all Penn State and federal privacy regulations.</p><h3>7a. What happens to the information collected for the research?</h3><p>Efforts will be made to limit the use and sharing of your personal research information to individuals who need to review it. Reasonable measures will be taken to keep the personal information in your research record private. However, absolute confidentiality cannot be guaranteed, and there may be situations where disclosure is required by law.</p><p>We will label your research data with a code instead of your name. The list linking your name to the code will remain in a locked and secure location in Shriver Lab. Voice recordings, 3D facial images, and genetic data will be stored on secure Penn State servers. Only approved study personnel will have access to these files. Your data will not be shared outside Penn State unless required by law or permitted by this consent.</p><p>If there is any publication or presentation from the research, no personally identifiable information will be shared.</p><p>We will do our best to keep your participation in this research study confidential, as allowed by law. However, the following people or groups may review and copy records related to this research.</p><p>The Office for Human Research Protections in the U. S. Department of Health and Human Services</p><p>Public health and safety authorities, if we learn information that could mean harm to you or others and must be reported as required by law.</p><p>The Penn State Institutional Review Board (a committee that reviews and approves human research studies) and the Penn State Human Research Protection Program</p><p>The investigator, Penn State study staff, and other Penn State professionals who may evaluate the study or need this information to do their jobs (such as for treatment, billing, or health care operations)</p><p>People or organizations we hire to perform services for us, such as data storage firms, insurance providers, and attorneys.</p><p>Organizations that offer independent accreditation and oversight of hospitals and research.</p><h3>7b. What will happen to my research information and samples after the study is completed?</h3><p>Whether your data and samples are stored for future research at all is optional and is addressed in the Optional sections below, it is not a requirement of taking part in this study. Any data or samples you agree to have stored for future use are kept in the same secure Penn State systems described above, no a separate repository. This future research is not limited to voice and facial genetics studies; it may be sued for other approved research purposes as well. With your permission (see the Optional sections below), your coded information may also be shared with approved researchers, including researchers outside Penn State, without your name or other direct identifiers. We do not return individuals research results to participants, because these research methods have not been clinically validated. If the principal investigator moves to another institution, your data and/or samples may be transferred to the new institution.</p><h3>8. What are the costs of taking part in this research study?</h3><h3>8a. What will I have to pay for if I take part in this research study?</h3><p>There is no cost to you for participating in this research study. All procedures, including the two visits, voice recordings, and questionnaires, will be provided at no charge. You will not be billed for any part of the study.</p><h3>8b. What happens if I am injured as a result of taking part in this research study?</h3><p>You may develop complications or injuries as a result of participating in this research study. If you experience a side effect or injury that requires emergency medical treatment, seek care immediately at any medical facility. If you experience a side effect or injury but believe emergency treatment isn&#x27;t necessary, contact the principal investigator listed on the first page of this consent form as soon as possible. The principal investigator will then arrange for medical treatment. Also, inform any healthcare provider treating you that you are participating in a research study.</p><p>Penn State compensation for injury</p><p>There are no plans for Penn State to provide financial compensation or free medical treatment for research-related injury.</p><p>If an injury occurs, medical treatment is available at the usual charge.</p><p>Costs will be charged to your insurance carrier or to you.</p><p>Some insurance companies may not cover costs associated with research injuries.</p><p>If these costs are not covered by your insurance, they will be your responsibility.</p><p>When you sign this form, you are not giving up any legal right to seek injury compensation.</p><h3>9. Will I be paid to take part in this research study?</h3><p>You will receive a $25 Amazon gift card. This $25 gift card is a one-time payment, regardless of whether you complete one or both visits.</p><h3>10. Who is paying for this research study?</h3><p>The study does not have external funding. The Center of Human Evolution and Diversity at Penn State University will support the research.</p><h3>11. What are my rights if I take part in this research study?</h3><p>Participation is voluntary. You can join or leave at any time without affecting your services or benefits. If you choose to leave the study, please inform the research team. You may also ask that any data already collected about you be removed from the study records and not used in the research. If you do not request removal of your previously collected data, it will remain part of the study record. No new information will be collected from you after you withdraw.</p><p>The study team may remove you from the study if continued participation is unsafe or if study procedures cannot be followed. You will be informed of any new information that might influence your decision to stay in the study.</p><h3>12. If I have questions or concerns about this research study, whom should I call?</h3><p>You can contact the principal investigator, Dr. Mark Shriver, at 814-777-1078 or mds17@psu.edu if you have questions, concerns, or believe the research harmed you.</p><p>You may also contact the Penn State Human Research Protection Program (HRPP) at (814) 865-1775 or visit the HRPP website at https://researchsupport.psu.edu/orp/irb/information-for-participants/ if you:</p><p>Have questions or want information regarding your rights as a person in a research study.</p><p>Have concerns, complaints or general questions about the research.</p><p>Have questions about your privacy and the use of your personal health information.</p><p>Select Agree to record your practice acknowledgment under your study ID.</p></div><small id="reviewHint" role="status">Scroll to the end to enable Agree.</small><nav><button id="decline">Disagree</button><button id="accept" disabled>Agree</button></nav></dialog>
+<script>
+const endpoint=''; // For a hosted pilot, paste the separate intake Apps Script /exec URL.
+const $=s=>document.querySelector(s), answers={}, storageKey='talkingsick-practice-v1';
+const questions=[
+ ['consent','Review practice consent',['Yes','No']],
+ ['visit','Which recording are you here for?',['My first recording while sick','My follow-up after recovery','Neither applies to me']],
+ ['birth','When were you born?','month'],
+ ['gender','What is your gender?',['M','F','Prefer not to say']],
+ ['smoker','Do you smoke?',['Yes','No','Prefer not to say']],
+ ['height','How tall are you?','height'],
+ ['weight','How much do you weigh?','weight'],
+ ['household','How many people live in your household?','household'],
+ ['code','Enter your return code','text']
+];
+let page=0,busy=false,opened=new Date().toISOString(),consented;
+const route=()=>answers.visit==='My follow-up after recovery'?[0,1,8]:[0,1,2,3,4,5,6,7];
+function render(){
+ let [key,title,kind]=questions[page],path=route(),pos=path.indexOf(page)+1;
+ $('#step').textContent='Step '+pos+' of '+path.length; $('#bar').max=path.length;$('#bar').value=pos;
+ $('#title').textContent=title;$('#err').textContent='';$('#back').disabled=!page;
+ const box=$('#fields');box.replaceChildren();box.classList.remove('birth');
+ $('#back').textContent=page===0?'Disagree':'Back';
+ $('#back').disabled=false;
+ $('#next').textContent=page===0?'Agree':'Continue';
+ $('#next').disabled=false;
+ if(page===0){
+   box.textContent='Review the full study consent form. In this practice session, Agree continues to the questionnaire.';
+   const dialog=$('#review'), panel=dialog.querySelector('.reading');
+   $('#next').type='button';
+   $('#next').textContent='Read consent form';
+   $('#next').onclick=()=>{
+     dialog.showModal();
+     panel.scrollTop=0;
+     panel.focus();
+     $('#accept').disabled=true;
+     $('#reviewHint').textContent='Scroll to the end to enable Agree.';
+     const check=()=>{if(dialog.open && panel.scrollTop+panel.clientHeight>=panel.scrollHeight-2){
+       $('#accept').disabled=false;$('#reviewHint').textContent='Choose Agree or Disagree.';}};
+     panel.onscroll=check;
+     const observer=new ResizeObserver(check);observer.observe(panel);
+     dialog.addEventListener('close',()=>observer.disconnect(),{once:true});check();
+   };
+   $('#decline').onclick=()=>{dialog.close();$('#back').click()};
+   $('#accept').onclick=()=>{if($('#accept').disabled)return;dialog.close();consented=new Date().toISOString();page=1;render()};
+   $('#title').focus();
+   return;
+ }
+ $('#next').type='submit';$('#next').onclick=null;
+ function input(name,type,label,attrs={}){
+ let wrap=document.createElement('label'),el=document.createElement('input');wrap.textContent=label;Object.assign(el,{name,type,required:true,...attrs});el.value=answers[name]??'';wrap.append(el);box.append(wrap)}
+ if(Array.isArray(kind))kind.forEach(v=>{let l=document.createElement('label'),r=document.createElement('input');l.className='choice';Object.assign(r,{type:'radio',name:key,value:v,required:true,checked:answers[key]===v});l.append(r,v);box.append(l)});
+ else if(kind==='height'){input('feet','number','Feet',{min:0});input('inches','number','Inches',{min:0,max:11})}
+ else if(kind==='month'){
+ box.classList.add('birth');
+ input('month','text','Month',{inputMode:'numeric',placeholder:'MM',maxLength:2,pattern:'0[1-9]|1[0-2]',title:'Enter 01 through 12'});
+ input('year','text','Year',{inputMode:'numeric',placeholder:'YYYY',maxLength:4,pattern:'[1-9][0-9]{3}',title:'Enter a four-digit year'});
+ }
+ else if(kind==='text')input(key,'text','Return code');
+ else input(key,'number',kind==='weight'?'Pounds':'People, including yourself',{min:kind==='weight'?0.1:1,step:kind==='weight'?'any':'1'});
+ $('#title').focus();
+}
+function remember(){Object.assign(answers,Object.fromEntries(new FormData($('#form'))))}
+$('#back').onclick=()=>{if(page===0)return finish('Thank you','Your visit has ended.');if(!busy&&page){remember();page=route()[route().indexOf(page)-1];render()}};
+function finish(title,message){$('#title').textContent=title;$('#step').textContent='';$('#bar').hidden=true;$('#form').hidden=true;let p=document.createElement('p');p.textContent=message;$('main').append(p)}
+$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;remember();
+ if(page===0)return;
+ if(page===1 && answers.visit==='Neither applies to me')return finish('Thank you','You can close this page.');
+ if(page===2){
+   const now=new Date();
+   if(+answers.year>now.getFullYear() || (+answers.year===now.getFullYear() && +answers.month>now.getMonth()+1)){
+     $('#err').textContent='Enter a birth month and year in the past or current month.';return;
+   }
+ }
+ if(page!==route().at(-1)){page=route()[route().indexOf(page)+1];render();return}
+ const returning=page===8, sick=!returning;
+ let stage=sick?'while_sick':'after_recovery',payload={action:returning?'return':'enroll',accessed_at:opened,currently_sick:sick};
+ if(returning)payload.code=answers.code.trim().toUpperCase();
+ else Object.assign(payload,{consent:{agreed:true,version:'practice-v8',document_version:'2026-10-17',timestamp:consented},demographics:{birth_month_year:answers.month+'/'+answers.year,gender:answers.gender==='Prefer not to say'?'X':answers.gender,smoker:answers.smoker==='Prefer not to say'?'X':answers.smoker,height_feet:+answers.feet,height_inches:+answers.inches,weight_pounds:+answers.weight,household_size:+answers.household}});
+ busy=true;$('#next').disabled=true;
+ try{
+ let result;
+ if(endpoint){let response=await fetch(endpoint,{method:'POST',body:JSON.stringify(payload)});result=await response.json();if(!result.ok)throw Error(result.error)}
+ else {let db=JSON.parse(localStorage.getItem(storageKey)||'{}'),code=payload.code;
+ if(!returning){if(Object.keys(db).length>=1000)throw Error('Practice IDs are full.');let id;do{id='S'+String(Math.floor(Math.random()*1000)).padStart(3,'0')}while(Object.values(db).some(r=>r.study_id===id));code=id+'-'+crypto.randomUUID().slice(0,8).toUpperCase();db[code]={study_id:id,consent:payload.consent,demographics:payload.demographics,sessions:[]}}
+ if(!Object.hasOwn(db,code))throw Error('Check your return code and try again.');
+ db[code].sessions.push({stage,currently_sick:sick,accessed_at:opened});localStorage.setItem(storageKey,JSON.stringify(db));result={id:db[code].study_id,code}}
+ const pdf=await compileConsent(result.id,consented,consentRows());
+ result.pdfURL=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+ finish('Ready to record', 'Your study ID is '+result.id+'. Save your return code: '+result.code);
+ addConsentLink(result);
+ let b=document.createElement('button');b.textContent='Open recorder';$('main').append(b);b.onclick=()=>openRecorder(result,stage);
+ }catch(error){$('#err').textContent=error.message||'Could not save. Try again.'}finally{busy=false;$('#next').disabled=false}
+};
+function consentRows(){
+ return [...document.querySelector('.reading').children].map(el=>{
+   if(el.tagName==='FIELDSET')return {key:el.dataset.key,text:el.querySelector('legend').textContent,answer:el.querySelector(':checked')?.value||'No permission given'};
+   return {text:el.textContent,heading:el.tagName==='H3'};
+ });
+}
+function addConsentLink(result){
+ const link=document.createElement('a');link.href=result.pdfURL;link.download='TalkingSick-'+result.id+'-consent.pdf';
+ link.textContent='Download my consent PDF'; const row=document.createElement('p');row.append(link);document.querySelector('main').append(row);
+}
+async function compileConsent(id,time,rows){
+ const pages=[''];let y=744;
+ const clean=t=>t.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^ -~]/g,' ');
+ function paragraph(text,heading=false){
+   const size=heading?11:10,limit=heading?76:84;
+   function line(value){
+     if(y<54){pages.push('');y=744}
+     const safe=value.replace(/[()\\]/g,c=>'\\'+c);
+     pages[pages.length-1]+='BT /'+(heading?'B':'R')+' '+size+' Tf 48 '+y+' Td ('+safe+') Tj ET\n';y-=15;
+   }
+   let buffer='';
+   for(const word of clean(text).split(/\s+/)){
+     const candidate=buffer?buffer+' '+word:word;
+     if(buffer && candidate.length>limit){line(buffer);buffer=word}else buffer=candidate;
+   }
+   if(buffer)line(buffer);y-=5;
+ }
+ paragraph('TalkingSick | Practice consent record',true);
+ paragraph('Practice revision 8 | Source form: October 17, 2026');
+ paragraph('Participant acknowledgment: Agreed | Study ID: '+id);
+ paragraph('Agreement recorded: '+time+' (UTC)');
+ for(const row of rows){
+   paragraph(row.text,row.heading);
+   if(row.answer)paragraph('Participant choice: '+row.answer,true);
+ }
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(5+2*i)+' 0 R').join(' ')+'] >>','<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>','<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>'];
+ pages.forEach((stream,i)=>objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents '+(6+2*i)+' 0 R >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'));
+ let pdf='%PDF-1.4\n',offsets=[0];
+ objects.forEach((obj,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'});
+ const xref=pdf.length;
+ pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ return pdf;
+}
+
+function openRecorder(result,stage){
+ const connection={endpoint,code:result.code,stage};
+ const session=result.id+'_'+stage;
+ const card=document.querySelector('main');
+ card.ontouchstart=null;card.ontouchend=null;
+ card.innerHTML="<h1>Record your voice</h1><p id=\"sessionLabel\"></p><p>Tap Start recording and say \u201cMAAAAAAP.\u201d</p>\n\n  <div class=\"row\" aria-label=\"controls\">\n    <button id=\"recordToggleBtn\">Start recording</button>\n    <button id=\"resetBtn\" class=\"danger\" disabled>Reset</button>\n    <span id=\"status\" class=\"pill\">idle</span>\n    <span id=\"sr\" class=\"pill\"></span>\n    <span id=\"countdown\" class=\"pill\">10.0s</span>\n  </div>\n\n  <div class=\"row\" aria-label=\"input-level\">\n    <strong>Input level</strong>\n    <div id=\"meter\"><div id=\"bar\"></div></div>\n  </div>\n\n  <div class=\"col\" style=\"align-items:stretch;\" aria-label=\"playback\">\n    <audio id=\"player\" controls></audio>\n    <div class=\"row\" style=\"justify-content:space-between;\">\n      <div class=\"row\" style=\"gap:.5rem;\">\n        <button id=\"previewBtn\" class=\"secondary\" disabled>Preview</button>\n        <a id=\"download\" class=\"button\" download=\"recording.wav\">Download .wav</a>\n      </div>\n      <span id=\"sizeHint\" class=\"muted\"></span>\n    </div>\n  </div>\n\n  <div class=\"hr\" role=\"separator\"></div>\n\n  <div class=\"col\" aria-label=\"drive-upload\">\n    <button id=\"uploadBtn\" disabled>Upload</button>\n  </div>\n";
+ addConsentLink(result);
+ document.querySelector('#sessionLabel').textContent=result.id+' · '+stage.replaceAll('_',' ')+' · Return code: '+result.code;
+
+let audioCtx, stream, meterRAF;
+let leftBuffers = [];
+let rightBuffers = [];
+let sampleRate = 48000;
+let recording = false;
+let stopTimer = null;
+let countdownRAF = null;
+let startTs = 0;
+const MAX_SECONDS = 10.0;
+
+/* ===== Elements ===== */
+const recordBtn = document.getElementById('recordToggleBtn');
+const resetBtn  = document.getElementById('resetBtn');
+const statusEl  = document.getElementById('status');
+const srEl      = document.getElementById('sr');
+const player    = document.getElementById('player');
+const previewBtn= document.getElementById('previewBtn');
+const link      = document.getElementById('download');
+const bar       = document.getElementById('bar');
+const sizeHint  = document.getElementById('sizeHint');
+const uploadBtn = document.getElementById('uploadBtn');
+const countdown = document.getElementById('countdown');
+
+/* ===== Helpers ===== */
+function setStatus(s) { statusEl.textContent = s; }
+function setSr() { srEl.textContent = 'SampleRate: ' + sampleRate + ' Hz'; }
+function currentUserID() { return (document.getElementById('userID').value || '').trim().toUpperCase(); }
+function currentGender() { const sel = document.querySelector('input[name="gender"]:checked'); return sel ? sel.value : ''; }
+function currentAge() { const raw = (document.getElementById('age').value || '').trim(); return /^\d{1,3}$/.test(raw) ? Number(raw) : NaN; }
+function currentAge2() { const n = currentAge(); return Number.isInteger(n) && n>=0 && n<=120 ? String(n).padStart(2,'0') : ''; }
+function pad2(n){ return String(n).padStart(2,'0'); }
+
+function validateParticipantMetadata(){return true}
+function startMeter(analyser){
+  function tick(){
+    const data = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(data);
+    let sum = 0;
+    for (let i=0;i<data.length;i++){ const v=(data[i]-128)/128; sum += v*v; }
+    const rms = Math.sqrt(sum/data.length);
+    bar.style.width = Math.min(100, Math.round(rms*200)) + '%';
+    meterRAF = requestAnimationFrame(tick);
+  }
+  tick();
+}
+function stopMeter(){ if (meterRAF) cancelAnimationFrame(meterRAF); }
+
+function concatFloat32(buffers){
+  const len = buffers.reduce((a,b)=>a+b.length,0);
+  const out = new Float32Array(len);
+  let off = 0; for (const b of buffers){ out.set(b,off); off += b.length; }
+  return out;
+}
+function interleaveStereo(left, right){
+  const N = Math.min(left.length, right.length);
+  const out = new Float32Array(N * 2);
+  let j = 0;
+  for (let i=0;i<N;i++){ out[j++] = left[i]; out[j++] = right[i]; }
+  return out;
+}
+function floatTo16BitPCM(float32){
+  const out = new DataView(new ArrayBuffer(float32.length * 2));
+  let o = 0;
+  for (let i=0;i<float32.length;i++,o+=2){
+    let s = Math.max(-1, Math.min(1, float32[i]));
+    out.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return out;
+}
+function writeWavHeader(view, sr, numFrames, numChannels = 2, bitsPerSample = 16){
+  function w(v,o,s){ for(let i=0;i<s.length;i++) v.setUint8(o+i, s.charCodeAt(i)); }
+  const blockAlign = numChannels * bitsPerSample / 8;
+  const byteRate   = sr * blockAlign;
+  const dataSize   = numFrames * blockAlign;
+  w(view, 0, 'RIFF'); view.setUint32(4, 36 + dataSize, true);
+  w(view, 8, 'WAVE');
+  w(view,12, 'fmt '); view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, byteRate, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, bitsPerSample, true);
+  w(view,36, 'data'); view.setUint32(40, dataSize, true);
+}
+function encodeWavStereo(leftBuffers, rightBuffers, sr){
+  const left  = concatFloat32(leftBuffers);
+  const right = concatFloat32(rightBuffers.length ? rightBuffers : [left]); // duplicate if mono
+  const inter = interleaveStereo(left, right);
+  const pcm16 = floatTo16BitPCM(inter);
+  const header = new DataView(new ArrayBuffer(44));
+  writeWavHeader(header, sr, inter.length / 2, 2, 16);
+  const wav = new Uint8Array(44 + pcm16.byteLength);
+  wav.set(new Uint8Array(header.buffer), 0);
+  wav.set(new Uint8Array(pcm16.buffer), 44);
+  return new Blob([wav], { type: 'audio/wav' });
+}
+
+function updateCountdown(){
+  if (!recording){ countdown.textContent = MAX_SECONDS.toFixed(1) + 's'; return; }
+  const elapsed = (performance.now() - startTs) / 1000;
+  const left = Math.max(0, MAX_SECONDS - elapsed);
+  countdown.textContent = left.toFixed(1) + 's';
+  countdownRAF = requestAnimationFrame(updateCountdown);
+}
+
+async function setupAudio(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  audioCtx = new AC(); sampleRate = audioCtx.sampleRate; setSr();
+
+  stream = await navigator.mediaDevices.getUserMedia({
+    audio: { channelCount: 2, echoCancellation:false, noiseSuppression:false, autoGainControl:false }
+  });
+  const src = audioCtx.createMediaStreamSource(stream);
+
+  const analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 2048;
+  src.connect(analyser);
+  startMeter(analyser);
+
+  leftBuffers = []; rightBuffers = [];
+
+  if (audioCtx.audioWorklet) {
+    try {
+      await audioCtx.audioWorklet.addModule(URL.createObjectURL(new Blob(["// recorder-worklet.js \u2014 posts stereo float32 chunks to the main thread\nclass WavRecorderProcessor extends AudioWorkletProcessor {\n  constructor() {\n    super();\n    this._bufferSize = 2048; // messaging chunk size (samples per channel)\n    this._left = new Float32Array(this._bufferSize);\n    this._right = new Float32Array(this._bufferSize);\n    this._offset = 0;\n  }\n\n  process(inputs, outputs, parameters) {\n    // One input, up to N channels\n    const input = inputs[0];\n    if (!input || input.length === 0) return true;\n\n    const chL = input[0] || new Float32Array(128);\n    const chR = input[1] || chL; // duplicate if only one channel supplied by device/OS\n\n    const frames = chL.length;\n    let i = 0;\n    while (i < frames) {\n      const space = this._bufferSize - this._offset;\n      const chunk = Math.min(space, frames - i);\n      this._left.set(chL.subarray(i, i + chunk), this._offset);\n      this._right.set(chR.subarray(i, i + chunk), this._offset);\n      this._offset += chunk;\n      i += chunk;\n\n      if (this._offset >= this._bufferSize) {\n        this.port.postMessage({\n          type: 'chunk',\n          left: this._left,\n          right: this._right\n        });\n        // allocate fresh buffers (transfer is not used here for simplicity)\n        this._left = new Float32Array(this._bufferSize);\n        this._right = new Float32Array(this._bufferSize);\n        this._offset = 0;\n      }\n    }\n\n    return true; // keep alive\n  }\n}\n\nregisterProcessor('wav-recorder-processor', WavRecorderProcessor);\n"],{type:"text/javascript"})));
+      const node = new AudioWorkletNode(audioCtx, 'wav-recorder-processor', { numberOfInputs:1, numberOfOutputs:0, channelCount:2 });
+      src.connect(node);
+      node.port.onmessage = (e) => {
+        if (!recording) return;
+        if (e.data && e.data.type === 'chunk') {
+          leftBuffers.push(new Float32Array(e.data.left));
+          rightBuffers.push(new Float32Array(e.data.right));
+          const secs = (leftBuffers.reduce((a,b)=>a+b.length,0) / sampleRate);
+          sizeHint.textContent = 'Length: ' + secs.toFixed(1) + ' s';
+        }
+      };
+      return;
+    } catch (e) { console.warn('AudioWorklet failed, falling back to ScriptProcessor:', e); }
+  }
+
+  const sp = audioCtx.createScriptProcessor(4096, 2, 1);
+  const silentOutput = audioCtx.createGain();
+  silentOutput.gain.value = 0;
+  src.connect(sp);
+  sp.connect(silentOutput);
+  silentOutput.connect(audioCtx.destination);
+  sp.onaudioprocess = (ev) => {
+    if (!recording) return;
+    const inBuf = ev.inputBuffer;
+    const chs = inBuf.numberOfChannels || 1;
+    const L = inBuf.getChannelData(0);
+    const R = chs > 1 ? inBuf.getChannelData(1) : L;
+    leftBuffers.push(new Float32Array(L));
+    rightBuffers.push(new Float32Array(R));
+    const secs = (leftBuffers.reduce((a,b)=>a+b.length,0) / sampleRate);
+    sizeHint.textContent = 'Length: ' + secs.toFixed(1) + ' s';
+  };
+}
+
+function buildFilename(){
+  
+  const d = new Date();
+  const dd = pad2(d.getDate()), mm = pad2(d.getMonth()+1), yyyy = d.getFullYear();
+  const hh = pad2(d.getHours()), mi = pad2(d.getMinutes()), ss = pad2(d.getSeconds());
+  return `${session}_audio_${dd}_${mm}_${yyyy}_${hh}_${mi}_${ss}.wav`;
+}
+
+async function setPlayerSource(url){
+  try { player.pause(); } catch {}
+  player.removeAttribute('src'); player.load();
+  player.srcObject = null;
+  if (url) {
+    player.src = url;
+    player.load();
+    try { await player.play(); } catch {}
+    previewBtn.disabled = false;
+  } else {
+    previewBtn.disabled = true;
+  }
+}
+
+function finalizeRecording(){
+  setStatus('encoding…');
+  if (stream) stream.getTracks().forEach(t=>t.stop());
+  stopMeter();
+  if(audioCtx && audioCtx.state !== 'closed') audioCtx.close().catch(()=>{});
+  const blob = encodeWavStereo(leftBuffers, rightBuffers, sampleRate);
+  const url = URL.createObjectURL(blob);
+  setPlayerSource(url);
+  const filename = buildFilename();
+  link.href = url; link.download = filename;
+  sizeHint.textContent = 'Size: ' + (blob.size/1024/1024).toFixed(2) + ' MB';
+  setStatus('ready');
+  recordBtn.disabled = false; recordBtn.textContent = 'Start recording';
+  resetBtn.disabled = false; uploadBtn.disabled = false;
+  window.__latestBlob = blob; window.__latestFilename = filename;
+}
+
+function startRecording(){
+  recording = true;
+  leftBuffers = []; rightBuffers = [];
+  startTs = performance.now();
+  updateCountdown();
+  setStatus('recording…');
+  recordBtn.textContent = 'Stop recording';
+  recordBtn.disabled = false;
+  resetBtn.disabled = false;
+  uploadBtn.disabled = true;
+  setPlayerSource('');
+  stopTimer = setTimeout(()=>{ if(recording) stopRecording(); }, Math.ceil(MAX_SECONDS*1000));
+}
+function stopRecording(){
+  if (!recording) return;
+  recording = false;
+  if (stopTimer){ clearTimeout(stopTimer); stopTimer = null; }
+  if (countdownRAF) cancelAnimationFrame(countdownRAF);
+  countdown.textContent = MAX_SECONDS.toFixed(1) + 's';
+  finalizeRecording();
+}
+
+/* ===== Events ===== */
+recordBtn.addEventListener('click', async () => {
+  try{
+    if (!recording){
+      if (!validateParticipantMetadata()) return;
+      recordBtn.disabled = true;
+      if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('Open the form over HTTPS or localhost to enable recording.');
+      await setupAudio();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      startRecording();
+    } else {
+      stopRecording();
+    }
+  } catch (e){
+    console.error(e);
+    stopMeter();
+    stream?.getTracks().forEach(track=>track.stop());
+    if(audioCtx && audioCtx.state!=='closed')audioCtx.close().catch(()=>{});
+    setStatus(({NotAllowedError:'Allow microphone access in your browser and system settings, then try again.',NotFoundError:'Connect a microphone and try again.',NotReadableError:'The microphone is busy or unavailable. Check your input device and try again.'})[e.name] || e.message || 'Could not start recording.');
+    recordBtn.disabled = false; recordBtn.textContent = 'Start recording'; resetBtn.disabled = true;
+  }
+});
+
+resetBtn.addEventListener('click', () => {
+  // Reload the page (same as pressing F5). Uses cache like a normal refresh.
+  if(recording)stopRecording(); openRecorder(result,stage);
+});
+
+document.getElementById('previewBtn').addEventListener('click', async () => {
+  try { await player.play(); } catch { alert('Press Play on the audio bar to listen.'); }
+});
+
+player.addEventListener('error', () => {
+  const err = player.error;
+  if (!err) return;
+  const map = {1:'MEDIA_ERR_ABORTED',2:'MEDIA_ERR_NETWORK',3:'MEDIA_ERR_DECODE',4:'MEDIA_ERR_SRC_NOT_SUPPORTED'};
+  alert('Playback error: ' + (map[err.code] || 'UNKNOWN'));
+});
+
+
+
+async function blobToBase64(blob){
+  const buf = await blob.arrayBuffer();
+  let binary = ''; const bytes = new Uint8Array(buf); const chunk = 0x8000;
+  for (let i=0; i<bytes.length; i+=chunk){
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i+chunk));
+  }
+  return btoa(binary);
+}
+
+// Upload (Safari-friendly: text/plain avoids preflight; fine on Chrome)
+
+uploadBtn.hidden=!connection.endpoint;
+uploadBtn.onclick=async()=>{
+  uploadBtn.disabled=true;
+  try {
+    const data=await blobToBase64(window.__latestBlob);
+    const response=await fetch(connection.endpoint,{method:'POST',body:JSON.stringify({action:'wav',code:connection.code,stage:connection.stage,data})});
+    if(!(await response.json()).ok)throw Error();
+    setStatus('Uploaded');
+  }catch{setStatus('Upload unconfirmed. Keep a WAV copy.');uploadBtn.disabled=false}
+};
+
+}
+
+let start;document.querySelector('main').ontouchstart=e=>{start=e.touches[0]};document.querySelector('main').ontouchend=e=>{if(page===0||!start||$('#form').hidden)return;let t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>75&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY)){if(dx<0)$('#form').requestSubmit();else $('#back').click()}start=null};render();
+</script></html>
